@@ -16,7 +16,7 @@ Trabajo Fin de Grado de Mónica Fernández. Dataset: SEED (features `de_LDS`, ve
 | 03 | SNN cross-subject con el mismo split | Hecho (4 canales) · 62 canales pendiente (a decidir) |
 | 04 | Búsqueda de hiperparámetros (ANN, SNN) y de features de entrada (ANN) | Hecho |
 | 05a-05d | ANN para Akida: Keras float → entrada de 4 bits → QuantizeML + QAT → Akida v1 (`.fbz`) en el simulador | Hecho (5 semillas, 4 y 62 canales) |
-| 05e | Latencia, potencia y energía en la placa AKD1000 (9 modos de reloj y mapeo) | Script preparado; pendiente de ejecutar en el laboratorio |
+| 05e | Accuracy en la placa AKD1000 (10 modelos) frente al simulador; latencia, potencia y energía en 9 modos de reloj y mapeo (semilla 0) | Paquete para el USB y script preparados y probados en seco; pendiente de ejecutar en el laboratorio |
 
 ## 2. Estructura del repositorio
 
@@ -43,11 +43,12 @@ tfg-snn-monica/
 │   ├── 04b_snn_hparam_search.py
 │   ├── 04c_ann_feature_experiments.py
 │   ├── 05a_akida_float.py ... 05e_akida_hardware.py   # despliegue en Akida (ver 5)
+│   ├── 05e_preparar_paquete.py   # crea paquete_placa/ para llevar a la placa en un USB
 │   ├── 05b_select_input_quant.py   # elige la entrada de 4 bits por val_acc
 │   ├── run_05_seeds.sh      # lanza una etapa de 05 con las 5 semillas en paralelo
 │   └── aggregate_seeds.py   # media ± desviación de varias semillas -> results/summary.csv
 ├── legacy/                  # rutas históricas tal cual estaban (ver legacy/README.md)
-├── akida/                   # cómo medir en la placa AKD1000 (experimento 05e)
+├── akida/                   # cómo medir en la placa AKD1000 (05e): README y CHECKLIST
 ├── results/
 │   ├── <experimento>/<canales>_seed<N>/   # config.json, metrics.json,
 │   │                                      # confusion_matrix.csv, model.pth
@@ -120,7 +121,7 @@ Cada `.mat` tiene, para cada trial t = 1..15, la clave `de_LDS<t>` con forma `(6
 | 05b | `... scripts/05b_akida_int_input.py --channels 4 --seed 0 --input-quant uniforme3` (y `cuantiles`); después `scripts/05b_select_input_quant.py` | 4.5 |
 | 05c | `... scripts/05c_akida_qat.py --channels 4 --seed 0` (usa la entrada elegida en 05b) | 4.5 |
 | 05d | `... scripts/05d_akida_sim.py --channels 4 --seed 0` | 4.5 |
-| 05e | En la Raspberry Pi con la placa: `sudo -E .venv/bin/python scripts/05e_akida_hardware.py --run-dir results/05d_akida_sim/4ch_cuantiles_seed0` (ver [akida/README.md](akida/README.md)) | 4.6 Medidas en AKD1000 |
+| 05e | En el PC: `.venv-akida\Scripts\python scripts/05e_preparar_paquete.py` (crea `paquete_placa/`). En la Raspberry Pi, desde `paquete_placa/`: `sudo -E $PY 05e_akida_hardware.py` (ver [akida/CHECKLIST.md](akida/CHECKLIST.md)) | 4.6 Medidas en AKD1000 |
 | Tabla | `python scripts/aggregate_seeds.py` | Tablas de resultados de 4.1-4.5 |
 
 Para varias semillas y los dos conjuntos de canales (01, 02 y 03):

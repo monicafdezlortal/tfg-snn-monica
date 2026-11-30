@@ -27,3 +27,6 @@ ExtractedFeatures_1s/
 
 # Logs de las ejecuciones en paralelo del experimento 05 (scripts/run_05_seeds.sh)
 results/*/logs/
+
+# Paquete para la placa (05e): lleva .npy con datos de SEED
+paquete_placa/
