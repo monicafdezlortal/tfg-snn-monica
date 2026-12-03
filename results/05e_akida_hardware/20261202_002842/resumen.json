@@ -1,0 +1,276 @@
+{
+  "prueba_en_seco": false,
+  "fases": [
+    "precision",
+    "barrido"
+  ],
+  "precision": {
+    "4ch": {
+      "n_modelos": 5,
+      "accuracy_placa": {
+        "media": 0.6036796961959012,
+        "std": 0.01351041803587883
+      },
+      "accuracy_simulador": {
+        "media": 0.6036796961959012,
+        "std": 0.01351041803587883
+      },
+      "coincidencia_vs_simulador": {
+        "media": 1.0,
+        "std": 0.0
+      },
+      "logits_identicos": {
+        "media": 1.0,
+        "std": 0.0
+      }
+    },
+    "62ch": {
+      "n_modelos": 5,
+      "accuracy_placa": {
+        "media": 0.6735939239180253,
+        "std": 0.02204272384951296
+      },
+      "accuracy_simulador": {
+        "media": 0.6735939239180253,
+        "std": 0.02204272384951296
+      },
+      "coincidencia_vs_simulador": {
+        "media": 1.0,
+        "std": 0.0
+      },
+      "logits_identicos": {
+        "media": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "matrices_confusion_placa": {
+    "4ch_cuantiles_seed0": [
+      [
+        4150,
+        3432,
+        2498
+      ],
+      [
+        2483,
+        6718,
+        735
+      ],
+      [
+        1110,
+        1690,
+        7730
+      ]
+    ],
+    "4ch_cuantiles_seed1": [
+      [
+        4284,
+        2730,
+        3066
+      ],
+      [
+        2933,
+        5658,
+        1345
+      ],
+      [
+        1121,
+        1179,
+        8230
+      ]
+    ],
+    "4ch_cuantiles_seed2": [
+      [
+        4578,
+        2672,
+        2830
+      ],
+      [
+        2977,
+        5765,
+        1194
+      ],
+      [
+        1105,
+        1151,
+        8274
+      ]
+    ],
+    "4ch_cuantiles_seed3": [
+      [
+        4247,
+        3217,
+        2616
+      ],
+      [
+        3176,
+        5868,
+        892
+      ],
+      [
+        1544,
+        1295,
+        7691
+      ]
+    ],
+    "4ch_cuantiles_seed4": [
+      [
+        4922,
+        2929,
+        2229
+      ],
+      [
+        2639,
+        6462,
+        835
+      ],
+      [
+        1608,
+        1299,
+        7623
+      ]
+    ],
+    "62ch_uniforme3_seed0": [
+      [
+        6059,
+        2192,
+        1829
+      ],
+      [
+        1470,
+        6541,
+        1925
+      ],
+      [
+        1084,
+        1550,
+        7896
+      ]
+    ],
+    "62ch_uniforme3_seed1": [
+      [
+        7250,
+        971,
+        1859
+      ],
+      [
+        1799,
+        6550,
+        1587
+      ],
+      [
+        1322,
+        1354,
+        7854
+      ]
+    ],
+    "62ch_uniforme3_seed2": [
+      [
+        6656,
+        1719,
+        1705
+      ],
+      [
+        1737,
+        6548,
+        1651
+      ],
+      [
+        2367,
+        1049,
+        7114
+      ]
+    ],
+    "62ch_uniforme3_seed3": [
+      [
+        6772,
+        1497,
+        1811
+      ],
+      [
+        2381,
+        5460,
+        2095
+      ],
+      [
+        1894,
+        1278,
+        7358
+      ]
+    ],
+    "62ch_uniforme3_seed4": [
+      [
+        6875,
+        1765,
+        1440
+      ],
+      [
+        1909,
+        6068,
+        1959
+      ],
+      [
+        1054,
+        1599,
+        7877
+      ]
+    ]
+  },
+  "barrido_menor_energia": {
+    "4ch_cuantiles_seed0": {
+      "modelo": "4ch_cuantiles_seed0",
+      "canales": 4,
+      "clock_mode": "Economy",
+      "map_mode": "Minimal",
+      "status": "completed",
+      "repeticiones": 5,
+      "accuracy_media": 0.6088522228769724,
+      "accuracy_std": 0.0,
+      "f1_macro_media": 0.6006679704245613,
+      "f1_macro_std": 0.0,
+      "coincidencia_vs_simulador_media": 1.0,
+      "coincidencia_vs_simulador_std": 0.0,
+      "latency_mean_ms_media": 0.5096970677375794,
+      "latency_mean_ms_std": 0.0005813677941355355,
+      "latency_p95_ms_media": 0.5130566418170929,
+      "latency_p95_ms_std": 0.0009560603195798039,
+      "power_mw_mean_media": 731.0,
+      "power_mw_mean_std": 0.0,
+      "power_mw_floor_media": 731.0,
+      "power_mw_floor_std": 0.0,
+      "energy_uJ_media": 372.5885565161705,
+      "energy_uJ_std": 0.4249798575130765,
+      "throughput_ips_media": 1961.9522370508487,
+      "throughput_ips_std": 2.240004433659211
+    },
+    "62ch_uniforme3_seed0": {
+      "modelo": "62ch_uniforme3_seed0",
+      "canales": 62,
+      "clock_mode": "Economy",
+      "map_mode": "AllNps",
+      "status": "completed",
+      "repeticiones": 5,
+      "accuracy_media": 0.6709880180711059,
+      "accuracy_std": 0.0,
+      "f1_macro_media": 0.6690906753652645,
+      "f1_macro_std": 0.0,
+      "coincidencia_vs_simulador_media": 1.0,
+      "coincidencia_vs_simulador_std": 0.0,
+      "latency_mean_ms_media": 0.5843520760536194,
+      "latency_mean_ms_std": 0.009561603909900296,
+      "latency_p95_ms_media": 0.597382441163063,
+      "latency_p95_ms_std": 0.012545130496637625,
+      "power_mw_mean_media": 735.529292929293,
+      "power_mw_mean_std": 0.7839216867116566,
+      "power_mw_floor_media": 735.0,
+      "power_mw_floor_std": 1.2649110640673518,
+      "energy_uJ_media": 429.81243594692216,
+      "energy_uJ_std": 7.308183676932079,
+      "throughput_ips_media": 1711.7613830767375,
+      "throughput_ips_std": 28.378796253378514
+    }
+  },
+  "status": "completed",
+  "avisos": [],
+  "minutos": 53.9
+}

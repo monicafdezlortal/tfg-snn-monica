@@ -94,3 +94,7 @@ Sin chip no se pueden probar dos cosas:
 
 - La latencia es la observada desde el host alrededor de `model.predict`, no la interna del chip.
 - La potencia es la que da la API de Akida, no la del sistema completo.
+
+## Resultados
+
+La medida del 2 de diciembre de 2026 está en `results/05e_akida_hardware/` (importada con `scripts/05e_importar_resultados.py`). La tabla del barrido y las conclusiones están en el README principal.

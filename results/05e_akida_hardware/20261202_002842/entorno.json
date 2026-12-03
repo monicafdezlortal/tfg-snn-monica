@@ -1,0 +1,301 @@
+{
+  "inicio": "2026-12-02T00:28:42.661856+01:00",
+  "prueba_en_seco": false,
+  "argumentos": {
+    "paquete": "/home/alvaro/paquete_placa",
+    "fases": [
+      "precision",
+      "barrido"
+    ],
+    "semilla_barrido": 0,
+    "repeats": 5,
+    "warmup": 5,
+    "max_samples": null,
+    "no_governor": false,
+    "prueba_en_seco": false,
+    "out": null
+  },
+  "paquete": "/home/alvaro/paquete_placa",
+  "manifest": {
+    "experimento": "05e_akida_hardware",
+    "creado": "2026-11-30T12:59:38.005535+01:00",
+    "commit": "969b15a",
+    "akida_version": "2.19.1",
+    "clases": [
+      "negativa",
+      "neutra",
+      "positiva"
+    ],
+    "semilla_barrido": 0,
+    "modelos": [
+      {
+        "id": "4ch_cuantiles_seed0",
+        "canales": 4,
+        "semilla": 0,
+        "entrada": "cuantiles",
+        "datos": "4ch_cuantiles",
+        "fbz": "modelos/4ch_cuantiles_seed0/model.fbz",
+        "sim_logits": "modelos/4ch_cuantiles_seed0/sim_logits.npy",
+        "fbz_bytes": 2612,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.6088522228769724,
+        "f1_macro_simulador_05d": 0.6006679704245613,
+        "accuracy_qat_05c": 0.61016172330256,
+        "coincidencia_simulador_vs_qat": 0.9906698094676881,
+        "origen": "results/05d_akida_sim/4ch_cuantiles_seed0"
+      },
+      {
+        "id": "4ch_cuantiles_seed1",
+        "canales": 4,
+        "semilla": 1,
+        "entrada": "cuantiles",
+        "datos": "4ch_cuantiles",
+        "fbz": "modelos/4ch_cuantiles_seed1/model.fbz",
+        "sim_logits": "modelos/4ch_cuantiles_seed1/sim_logits.npy",
+        "fbz_bytes": 2612,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.5949060433444641,
+        "f1_macro_simulador_05d": 0.5852620799202787,
+        "accuracy_qat_05c": 0.5959209061742945,
+        "coincidencia_simulador_vs_qat": 0.9874615334249983,
+        "origen": "results/05d_akida_sim/4ch_cuantiles_seed1"
+      },
+      {
+        "id": "4ch_cuantiles_seed2",
+        "canales": 4,
+        "semilla": 2,
+        "entrada": "cuantiles",
+        "datos": "4ch_cuantiles",
+        "fbz": "modelos/4ch_cuantiles_seed2/model.fbz",
+        "sim_logits": "modelos/4ch_cuantiles_seed2/sim_logits.npy",
+        "fbz_bytes": 2612,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.6094742355791266,
+        "f1_macro_simulador_05d": 0.601345012314058,
+        "accuracy_qat_05c": 0.6095069730897662,
+        "coincidencia_simulador_vs_qat": 0.989720421659137,
+        "origen": "results/05d_akida_sim/4ch_cuantiles_seed2"
+      },
+      {
+        "id": "4ch_cuantiles_seed3",
+        "canales": 4,
+        "semilla": 3,
+        "entrada": "cuantiles",
+        "datos": "4ch_cuantiles",
+        "fbz": "modelos/4ch_cuantiles_seed3/model.fbz",
+        "sim_logits": "modelos/4ch_cuantiles_seed3/sim_logits.npy",
+        "fbz_bytes": 2612,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.5829241144503372,
+        "f1_macro_simulador_05d": 0.5771747152886785,
+        "accuracy_qat_05c": 0.5828913769396975,
+        "coincidencia_simulador_vs_qat": 0.9931578602763046,
+        "origen": "results/05d_akida_sim/4ch_cuantiles_seed3"
+      },
+      {
+        "id": "4ch_cuantiles_seed4",
+        "canales": 4,
+        "semilla": 4,
+        "entrada": "cuantiles",
+        "datos": "4ch_cuantiles",
+        "fbz": "modelos/4ch_cuantiles_seed4/model.fbz",
+        "sim_logits": "modelos/4ch_cuantiles_seed4/sim_logits.npy",
+        "fbz_bytes": 2612,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.622241864728606,
+        "f1_macro_simulador_05d": 0.6188552397974147,
+        "accuracy_qat_05c": 0.6218817521115695,
+        "coincidencia_simulador_vs_qat": 0.9930596477443855,
+        "origen": "results/05d_akida_sim/4ch_cuantiles_seed4"
+      },
+      {
+        "id": "62ch_uniforme3_seed0",
+        "canales": 62,
+        "semilla": 0,
+        "entrada": "uniforme3",
+        "datos": "62ch_uniforme3",
+        "fbz": "modelos/62ch_uniforme3_seed0/model.fbz",
+        "sim_logits": "modelos/62ch_uniforme3_seed0/sim_logits.npy",
+        "fbz_bytes": 13439,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.6709880180711059,
+        "f1_macro_simulador_05d": 0.6690906753652645,
+        "accuracy_qat_05c": 0.6711189681136647,
+        "coincidencia_simulador_vs_qat": 0.9964970863615531,
+        "origen": "results/05d_akida_sim/62ch_uniforme3_seed0"
+      },
+      {
+        "id": "62ch_uniforme3_seed1",
+        "canales": 62,
+        "semilla": 1,
+        "entrada": "uniforme3",
+        "datos": "62ch_uniforme3",
+        "fbz": "modelos/62ch_uniforme3_seed1/model.fbz",
+        "sim_logits": "modelos/62ch_uniforme3_seed1/sim_logits.npy",
+        "fbz_bytes": 13439,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.708898055391868,
+        "f1_macro_simulador_05d": 0.7083243548042258,
+        "accuracy_qat_05c": 0.7090944804557061,
+        "coincidencia_simulador_vs_qat": 0.9972827866169056,
+        "origen": "results/05d_akida_sim/62ch_uniforme3_seed1"
+      },
+      {
+        "id": "62ch_uniforme3_seed2",
+        "canales": 62,
+        "semilla": 2,
+        "entrada": "uniforme3",
+        "datos": "62ch_uniforme3",
+        "fbz": "modelos/62ch_uniforme3_seed2/model.fbz",
+        "sim_logits": "modelos/62ch_uniforme3_seed2/sim_logits.npy",
+        "fbz_bytes": 13439,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.6651607411772409,
+        "f1_macro_simulador_05d": 0.6655121388448841,
+        "accuracy_qat_05c": 0.6649970536240424,
+        "coincidencia_simulador_vs_qat": 0.9978720618084201,
+        "origen": "results/05d_akida_sim/62ch_uniforme3_seed2"
+      },
+      {
+        "id": "62ch_uniforme3_seed3",
+        "canales": 62,
+        "semilla": 3,
+        "entrada": "uniforme3",
+        "datos": "62ch_uniforme3",
+        "fbz": "modelos/62ch_uniforme3_seed3/model.fbz",
+        "sim_logits": "modelos/62ch_uniforme3_seed3/sim_logits.npy",
+        "fbz_bytes": 13439,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.6413278334315459,
+        "f1_macro_simulador_05d": 0.6390882286834721,
+        "accuracy_qat_05c": 0.6415569960060237,
+        "coincidencia_simulador_vs_qat": 0.9965625613828325,
+        "origen": "results/05d_akida_sim/62ch_uniforme3_seed3"
+      },
+      {
+        "id": "62ch_uniforme3_seed4",
+        "canales": 62,
+        "semilla": 4,
+        "entrada": "uniforme3",
+        "datos": "62ch_uniforme3",
+        "fbz": "modelos/62ch_uniforme3_seed4/model.fbz",
+        "sim_logits": "modelos/62ch_uniforme3_seed4/sim_logits.npy",
+        "fbz_bytes": 13439,
+        "n_test": 30546,
+        "accuracy_simulador_05d": 0.6815949715183658,
+        "f1_macro_simulador_05d": 0.679797546837849,
+        "accuracy_qat_05c": 0.6813985464545276,
+        "coincidencia_simulador_vs_qat": 0.9976101617233025,
+        "origen": "results/05d_akida_sim/62ch_uniforme3_seed4"
+      }
+    ],
+    "datos": {
+      "4ch_cuantiles": {
+        "entradas": "datos/4ch_cuantiles/test_inputs_uint8.npy",
+        "etiquetas": "datos/4ch_cuantiles/test_labels.npy",
+        "forma": [
+          30546,
+          20
+        ],
+        "dtype": "uint8",
+        "rango": [
+          0,
+          15
+        ],
+        "sujetos_test": [
+          1,
+          2,
+          3
+        ],
+        "cuantizacion": "cuantiles",
+        "muestras_por_clase": [
+          10080,
+          9936,
+          10530
+        ]
+      },
+      "62ch_uniforme3": {
+        "entradas": "datos/62ch_uniforme3/test_inputs_uint8.npy",
+        "etiquetas": "datos/62ch_uniforme3/test_labels.npy",
+        "forma": [
+          30546,
+          310
+        ],
+        "dtype": "uint8",
+        "rango": [
+          0,
+          15
+        ],
+        "sujetos_test": [
+          1,
+          2,
+          3
+        ],
+        "cuantizacion": "uniforme3",
+        "muestras_por_clase": [
+          10080,
+          9936,
+          10530
+        ]
+      }
+    }
+  },
+  "integridad": "24 ficheros OK",
+  "akida": "2.19.1",
+  "numpy": "1.26.4",
+  "python": "3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]",
+  "platform": "Linux-6.6.62+rpt-rpi-2712-aarch64-with-glibc2.36",
+  "placa": "[<akida.core.HardwareDevice object at 0x7ffee56df2f0>]",
+  "placa_version": "BC.00.000.002",
+  "clock_mode_inicial": "<ClockMode.Performance: 300000000>",
+  "governor": {
+    "antes": {
+      "cpu0": "performance",
+      "cpu1": "performance",
+      "cpu2": "performance",
+      "cpu3": "performance"
+    },
+    "despues": {
+      "cpu0": "performance",
+      "cpu1": "performance",
+      "cpu2": "performance",
+      "cpu3": "performance"
+    },
+    "errores": {},
+    "todo_performance": true
+  },
+  "cpu_freq_inicio": {
+    "cpu0": "2400000",
+    "cpu1": "2400000",
+    "cpu2": "2400000",
+    "cpu3": "2400000"
+  },
+  "rpi_inicio": {
+    "temp": "temp=48.8'C",
+    "arm_clock": "frequency(0)=2400037120",
+    "throttled": "throttled=0x0"
+  },
+  "notas": [
+    "latencia observada desde el host alrededor de model.predict, no la interna del chip",
+    "potencia de la API de Akida, no la de todo el sistema",
+    "energia_uJ = potencia_media_mW x latencia_media_ms (por repeticion)"
+  ],
+  "fin": "2026-12-02T01:22:39.499160+01:00",
+  "governor_final": {
+    "cpu0": "performance",
+    "cpu1": "performance",
+    "cpu2": "performance",
+    "cpu3": "performance"
+  },
+  "cpu_freq_fin": {
+    "cpu0": "2400000",
+    "cpu1": "2400000",
+    "cpu2": "2400000",
+    "cpu3": "2400000"
+  },
+  "rpi_fin": {
+    "temp": "temp=48.3'C",
+    "arm_clock": "frequency(0)=2400030464",
+    "throttled": "throttled=0x0"
+  }
+}

@@ -1,0 +1,115 @@
+05e - paquete /home/alvaro/paquete_placa
+Integridad: 24 ficheros OK (SHA256SUMS)
+Placa: [<akida.core.HardwareDevice object at 0x7ffee56df2f0>]
+Governor: {'cpu0': 'performance', 'cpu1': 'performance', 'cpu2': 'performance', 'cpu3': 'performance'}
+
+--- Fase 1: precision en placa, 10 modelos ---
+4ch_cuantiles_seed0    acc=0.6089  (simulador 0.6089)  coincide 100.00%  logits identicos 100.00%  7.24 s
+4ch_cuantiles_seed1    acc=0.5949  (simulador 0.5949)  coincide 100.00%  logits identicos 100.00%  7.24 s
+4ch_cuantiles_seed2    acc=0.6095  (simulador 0.6095)  coincide 100.00%  logits identicos 100.00%  7.23 s
+4ch_cuantiles_seed3    acc=0.5829  (simulador 0.5829)  coincide 100.00%  logits identicos 100.00%  7.23 s
+4ch_cuantiles_seed4    acc=0.6222  (simulador 0.6222)  coincide 100.00%  logits identicos 100.00%  7.23 s
+62ch_uniforme3_seed0   acc=0.6710  (simulador 0.6710)  coincide 100.00%  logits identicos 100.00%  8.69 s
+62ch_uniforme3_seed1   acc=0.7089  (simulador 0.7089)  coincide 100.00%  logits identicos 100.00%  8.69 s
+62ch_uniforme3_seed2   acc=0.6652  (simulador 0.6652)  coincide 100.00%  logits identicos 100.00%  8.7 s
+62ch_uniforme3_seed3   acc=0.6413  (simulador 0.6413)  coincide 100.00%  logits identicos 100.00%  8.68 s
+62ch_uniforme3_seed4   acc=0.6816  (simulador 0.6816)  coincide 100.00%  logits identicos 100.00%  9.17 s
+
+--- Fase 2: barrido 3x3 modos x 5 repeticiones, semilla 0: 4ch_cuantiles_seed0, 62ch_uniforme3_seed0 ---
+4ch_cuantiles_seed0    Performance AllNps  rep 0: acc=0.6089  coincide 100.00%  lat=0.5101 ms  P=896.3232323232323 mW  temp=50.5'C
+4ch_cuantiles_seed0    Performance AllNps  rep 1: acc=0.6089  coincide 100.00%  lat=0.5049 ms  P=896.3838383838383 mW  temp=49.4'C
+4ch_cuantiles_seed0    Performance AllNps  rep 2: acc=0.6089  coincide 100.00%  lat=0.5031 ms  P=896.6868686868687 mW  temp=48.8'C
+4ch_cuantiles_seed0    Performance AllNps  rep 3: acc=0.6089  coincide 100.00%  lat=0.5036 ms  P=897.1313131313132 mW  temp=48.8'C
+4ch_cuantiles_seed0    Performance AllNps  rep 4: acc=0.6089  coincide 100.00%  lat=0.5048 ms  P=897.010101010101 mW  temp=48.8'C
+4ch_cuantiles_seed0    Performance HwPr    rep 0: acc=0.6089  coincide 100.00%  lat=0.5037 ms  P=897.2929292929293 mW  temp=48.3'C
+4ch_cuantiles_seed0    Performance HwPr    rep 1: acc=0.6089  coincide 100.00%  lat=0.5040 ms  P=897.6767676767677 mW  temp=48.3'C
+4ch_cuantiles_seed0    Performance HwPr    rep 2: acc=0.6089  coincide 100.00%  lat=0.5045 ms  P=897.959595959596 mW  temp=47.7'C
+4ch_cuantiles_seed0    Performance HwPr    rep 3: acc=0.6089  coincide 100.00%  lat=0.5021 ms  P=898.0 mW  temp=47.2'C
+4ch_cuantiles_seed0    Performance HwPr    rep 4: acc=0.6089  coincide 100.00%  lat=0.5038 ms  P=898.0 mW  temp=46.6'C
+4ch_cuantiles_seed0    Performance Minimal rep 0: acc=0.6089  coincide 100.00%  lat=0.5058 ms  P=898.0 mW  temp=47.2'C
+4ch_cuantiles_seed0    Performance Minimal rep 1: acc=0.6089  coincide 100.00%  lat=0.5055 ms  P=898.0 mW  temp=47.7'C
+4ch_cuantiles_seed0    Performance Minimal rep 2: acc=0.6089  coincide 100.00%  lat=0.5050 ms  P=898.020202020202 mW  temp=46.1'C
+4ch_cuantiles_seed0    Performance Minimal rep 3: acc=0.6089  coincide 100.00%  lat=0.5047 ms  P=898.0 mW  temp=47.7'C
+4ch_cuantiles_seed0    Performance Minimal rep 4: acc=0.6089  coincide 100.00%  lat=0.5048 ms  P=898.0 mW  temp=46.6'C
+4ch_cuantiles_seed0    Economy     AllNps  rep 0: acc=0.6089  coincide 100.00%  lat=0.5095 ms  P=736.5151515151515 mW  temp=45.5'C
+4ch_cuantiles_seed0    Economy     AllNps  rep 1: acc=0.6089  coincide 100.00%  lat=0.5091 ms  P=735.0 mW  temp=47.2'C
+4ch_cuantiles_seed0    Economy     AllNps  rep 2: acc=0.6089  coincide 100.00%  lat=0.5093 ms  P=734.6363636363636 mW  temp=46.6'C
+4ch_cuantiles_seed0    Economy     AllNps  rep 3: acc=0.6089  coincide 100.00%  lat=0.5087 ms  P=733.0 mW  temp=46.1'C
+4ch_cuantiles_seed0    Economy     AllNps  rep 4: acc=0.6089  coincide 100.00%  lat=0.5097 ms  P=733.0 mW  temp=47.2'C
+4ch_cuantiles_seed0    Economy     HwPr    rep 0: acc=0.6089  coincide 100.00%  lat=0.5093 ms  P=733.0 mW  temp=47.7'C
+4ch_cuantiles_seed0    Economy     HwPr    rep 1: acc=0.6089  coincide 100.00%  lat=0.5087 ms  P=733.0 mW  temp=47.7'C
+4ch_cuantiles_seed0    Economy     HwPr    rep 2: acc=0.6089  coincide 100.00%  lat=0.5089 ms  P=732.7575757575758 mW  temp=48.8'C
+4ch_cuantiles_seed0    Economy     HwPr    rep 3: acc=0.6089  coincide 100.00%  lat=0.5088 ms  P=732.2727272727273 mW  temp=49.4'C
+4ch_cuantiles_seed0    Economy     HwPr    rep 4: acc=0.6089  coincide 100.00%  lat=0.5094 ms  P=731.2424242424242 mW  temp=48.3'C
+4ch_cuantiles_seed0    Economy     Minimal rep 0: acc=0.6089  coincide 100.00%  lat=0.5087 ms  P=731.0 mW  temp=48.8'C
+4ch_cuantiles_seed0    Economy     Minimal rep 1: acc=0.6089  coincide 100.00%  lat=0.5095 ms  P=731.0 mW  temp=48.8'C
+4ch_cuantiles_seed0    Economy     Minimal rep 2: acc=0.6089  coincide 100.00%  lat=0.5101 ms  P=731.0 mW  temp=48.8'C
+4ch_cuantiles_seed0    Economy     Minimal rep 3: acc=0.6089  coincide 100.00%  lat=0.5103 ms  P=731.0 mW  temp=47.7'C
+4ch_cuantiles_seed0    Economy     Minimal rep 4: acc=0.6089  coincide 100.00%  lat=0.5100 ms  P=731.0 mW  temp=47.7'C
+4ch_cuantiles_seed0    LowPower    AllNps  rep 0: acc=0.6089  coincide 100.00%  lat=0.8093 ms  P=654.4545454545455 mW  temp=47.2'C
+4ch_cuantiles_seed0    LowPower    AllNps  rep 1: acc=0.6089  coincide 100.00%  lat=0.8072 ms  P=652.3030303030303 mW  temp=47.7'C
+4ch_cuantiles_seed0    LowPower    AllNps  rep 2: acc=0.6089  coincide 100.00%  lat=0.8117 ms  P=652.0 mW  temp=47.7'C
+4ch_cuantiles_seed0    LowPower    AllNps  rep 3: acc=0.6089  coincide 100.00%  lat=0.8093 ms  P=652.0 mW  temp=48.3'C
+4ch_cuantiles_seed0    LowPower    AllNps  rep 4: acc=0.6089  coincide 100.00%  lat=0.8087 ms  P=652.0 mW  temp=47.2'C
+4ch_cuantiles_seed0    LowPower    HwPr    rep 0: acc=0.6089  coincide 100.00%  lat=0.8082 ms  P=652.0 mW  temp=46.6'C
+4ch_cuantiles_seed0    LowPower    HwPr    rep 1: acc=0.6089  coincide 100.00%  lat=0.8067 ms  P=652.0 mW  temp=46.6'C
+4ch_cuantiles_seed0    LowPower    HwPr    rep 2: acc=0.6089  coincide 100.00%  lat=0.7976 ms  P=652.0 mW  temp=46.6'C
+4ch_cuantiles_seed0    LowPower    HwPr    rep 3: acc=0.6089  coincide 100.00%  lat=0.7982 ms  P=652.0 mW  temp=46.1'C
+4ch_cuantiles_seed0    LowPower    HwPr    rep 4: acc=0.6089  coincide 100.00%  lat=0.7980 ms  P=652.0 mW  temp=46.6'C
+4ch_cuantiles_seed0    LowPower    Minimal rep 0: acc=0.6089  coincide 100.00%  lat=0.8097 ms  P=652.0 mW  temp=48.3'C
+4ch_cuantiles_seed0    LowPower    Minimal rep 1: acc=0.6089  coincide 100.00%  lat=0.8080 ms  P=652.0 mW  temp=47.7'C
+4ch_cuantiles_seed0    LowPower    Minimal rep 2: acc=0.6089  coincide 100.00%  lat=0.8081 ms  P=652.0 mW  temp=47.2'C
+4ch_cuantiles_seed0    LowPower    Minimal rep 3: acc=0.6089  coincide 100.00%  lat=0.8089 ms  P=652.0 mW  temp=46.6'C
+4ch_cuantiles_seed0    LowPower    Minimal rep 4: acc=0.6089  coincide 100.00%  lat=0.8078 ms  P=652.0 mW  temp=47.7'C
+62ch_uniforme3_seed0   Performance AllNps  rep 0: acc=0.6710  coincide 100.00%  lat=0.5372 ms  P=891.0 mW  temp=46.1'C
+62ch_uniforme3_seed0   Performance AllNps  rep 1: acc=0.6710  coincide 100.00%  lat=0.5571 ms  P=893.0 mW  temp=46.1'C
+62ch_uniforme3_seed0   Performance AllNps  rep 2: acc=0.6710  coincide 100.00%  lat=0.5566 ms  P=895.9191919191919 mW  temp=46.6'C
+62ch_uniforme3_seed0   Performance AllNps  rep 3: acc=0.6710  coincide 100.00%  lat=0.5565 ms  P=896.0 mW  temp=46.1'C
+62ch_uniforme3_seed0   Performance AllNps  rep 4: acc=0.6710  coincide 100.00%  lat=0.5568 ms  P=896.6060606060606 mW  temp=47.7'C
+62ch_uniforme3_seed0   Performance HwPr    rep 0: acc=0.6710  coincide 100.00%  lat=0.5480 ms  P=898.020202020202 mW  temp=46.6'C
+62ch_uniforme3_seed0   Performance HwPr    rep 1: acc=0.6710  coincide 100.00%  lat=0.5303 ms  P=898.0 mW  temp=47.2'C
+62ch_uniforme3_seed0   Performance HwPr    rep 2: acc=0.6710  coincide 100.00%  lat=0.5517 ms  P=898.0 mW  temp=47.7'C
+62ch_uniforme3_seed0   Performance HwPr    rep 3: acc=0.6710  coincide 100.00%  lat=0.5551 ms  P=898.0 mW  temp=49.4'C
+62ch_uniforme3_seed0   Performance HwPr    rep 4: acc=0.6710  coincide 100.00%  lat=0.5551 ms  P=898.060606060606 mW  temp=48.3'C
+62ch_uniforme3_seed0   Performance Minimal rep 0: acc=0.6710  coincide 100.00%  lat=0.5573 ms  P=898.6868686868687 mW  temp=49.4'C
+62ch_uniforme3_seed0   Performance Minimal rep 1: acc=0.6710  coincide 100.00%  lat=0.5555 ms  P=899.7171717171717 mW  temp=47.2'C
+62ch_uniforme3_seed0   Performance Minimal rep 2: acc=0.6710  coincide 100.00%  lat=0.5549 ms  P=899.9191919191919 mW  temp=47.7'C
+62ch_uniforme3_seed0   Performance Minimal rep 3: acc=0.6710  coincide 100.00%  lat=0.5540 ms  P=900.040404040404 mW  temp=48.8'C
+62ch_uniforme3_seed0   Performance Minimal rep 4: acc=0.6710  coincide 100.00%  lat=0.5522 ms  P=900.020202020202 mW  temp=47.2'C
+62ch_uniforme3_seed0   Economy     AllNps  rep 0: acc=0.6710  coincide 100.00%  lat=0.5916 ms  P=737.0 mW  temp=48.3'C
+62ch_uniforme3_seed0   Economy     AllNps  rep 1: acc=0.6710  coincide 100.00%  lat=0.5950 ms  P=735.6868686868687 mW  temp=48.3'C
+62ch_uniforme3_seed0   Economy     AllNps  rep 2: acc=0.6710  coincide 100.00%  lat=0.5836 ms  P=735.0 mW  temp=47.7'C
+62ch_uniforme3_seed0   Economy     AllNps  rep 3: acc=0.6710  coincide 100.00%  lat=0.5673 ms  P=735.0 mW  temp=46.1'C
+62ch_uniforme3_seed0   Economy     AllNps  rep 4: acc=0.6710  coincide 100.00%  lat=0.5843 ms  P=734.959595959596 mW  temp=46.1'C
+62ch_uniforme3_seed0   Economy     HwPr    rep 0: acc=0.6710  coincide 100.00%  lat=0.5950 ms  P=734.3535353535353 mW  temp=47.7'C
+62ch_uniforme3_seed0   Economy     HwPr    rep 1: acc=0.6710  coincide 100.00%  lat=0.5947 ms  P=733.3636363636364 mW  temp=48.3'C
+62ch_uniforme3_seed0   Economy     HwPr    rep 2: acc=0.6710  coincide 100.00%  lat=0.5971 ms  P=733.0 mW  temp=47.2'C
+62ch_uniforme3_seed0   Economy     HwPr    rep 3: acc=0.6710  coincide 100.00%  lat=0.5979 ms  P=733.0 mW  temp=47.7'C
+62ch_uniforme3_seed0   Economy     HwPr    rep 4: acc=0.6710  coincide 100.00%  lat=0.5959 ms  P=731.4242424242424 mW  temp=47.2'C
+62ch_uniforme3_seed0   Economy     Minimal rep 0: acc=0.6710  coincide 100.00%  lat=0.5955 ms  P=731.0808080808081 mW  temp=48.8'C
+62ch_uniforme3_seed0   Economy     Minimal rep 1: acc=0.6710  coincide 100.00%  lat=0.5957 ms  P=731.0 mW  temp=48.3'C
+62ch_uniforme3_seed0   Economy     Minimal rep 2: acc=0.6710  coincide 100.00%  lat=0.5949 ms  P=731.0 mW  temp=48.8'C
+62ch_uniforme3_seed0   Economy     Minimal rep 3: acc=0.6710  coincide 100.00%  lat=0.5953 ms  P=731.0 mW  temp=49.4'C
+62ch_uniforme3_seed0   Economy     Minimal rep 4: acc=0.6710  coincide 100.00%  lat=0.5958 ms  P=731.0 mW  temp=48.8'C
+62ch_uniforme3_seed0   LowPower    AllNps  rep 0: acc=0.6710  coincide 100.00%  lat=1.6100 ms  P=652.0 mW  temp=49.9'C
+62ch_uniforme3_seed0   LowPower    AllNps  rep 1: acc=0.6710  coincide 100.00%  lat=1.6057 ms  P=650.0 mW  temp=47.2'C
+62ch_uniforme3_seed0   LowPower    AllNps  rep 2: acc=0.6710  coincide 100.00%  lat=1.6039 ms  P=650.0 mW  temp=48.8'C
+62ch_uniforme3_seed0   LowPower    AllNps  rep 3: acc=0.6710  coincide 100.00%  lat=1.6082 ms  P=650.0 mW  temp=49.9'C
+62ch_uniforme3_seed0   LowPower    AllNps  rep 4: acc=0.6710  coincide 100.00%  lat=1.6090 ms  P=649.969696969697 mW  temp=47.2'C
+62ch_uniforme3_seed0   LowPower    HwPr    rep 0: acc=0.6710  coincide 100.00%  lat=1.5996 ms  P=650.0 mW  temp=47.7'C
+62ch_uniforme3_seed0   LowPower    HwPr    rep 1: acc=0.6710  coincide 100.00%  lat=1.6078 ms  P=650.0 mW  temp=47.7'C
+62ch_uniforme3_seed0   LowPower    HwPr    rep 2: acc=0.6710  coincide 100.00%  lat=1.6111 ms  P=650.0808080808081 mW  temp=48.3'C
+62ch_uniforme3_seed0   LowPower    HwPr    rep 3: acc=0.6710  coincide 100.00%  lat=1.6098 ms  P=650.2828282828283 mW  temp=46.6'C
+62ch_uniforme3_seed0   LowPower    HwPr    rep 4: acc=0.6710  coincide 100.00%  lat=1.6098 ms  P=651.070707070707 mW  temp=47.7'C
+62ch_uniforme3_seed0   LowPower    Minimal rep 0: acc=0.6710  coincide 100.00%  lat=1.6049 ms  P=650.5454545454545 mW  temp=48.3'C
+62ch_uniforme3_seed0   LowPower    Minimal rep 1: acc=0.6710  coincide 100.00%  lat=1.6067 ms  P=650.1616161616162 mW  temp=50.5'C
+62ch_uniforme3_seed0   LowPower    Minimal rep 2: acc=0.6710  coincide 100.00%  lat=1.6102 ms  P=650.0 mW  temp=49.9'C
+62ch_uniforme3_seed0   LowPower    Minimal rep 3: acc=0.6710  coincide 100.00%  lat=1.6096 ms  P=650.7272727272727 mW  temp=48.3'C
+62ch_uniforme3_seed0   LowPower    Minimal rep 4: acc=0.6710  coincide 100.00%  lat=1.6084 ms  P=651.6161616161617 mW  temp=47.7'C
+
+Guardado en /home/alvaro/paquete_placa/resultados/20261202_002842  (53.9 min)
+Precision 4ch: placa 0.6037 +- 0.0135, coincidencia con el simulador 100.00%
+Precision 62ch: placa 0.6736 +- 0.0220, coincidencia con el simulador 100.00%
+Menor energia 4ch_cuantiles_seed0: Economy / Minimal  372.59 uJ (0.5097 ms, 731.0 mW)
+Menor energia 62ch_uniforme3_seed0: Economy / AllNps  429.81 uJ (0.5844 ms, 735.529292929293 mW)
+ESTADO: todo completado

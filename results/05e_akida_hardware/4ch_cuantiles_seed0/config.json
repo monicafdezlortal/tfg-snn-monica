@@ -1,0 +1,22 @@
+{
+  "experiment": "05e_akida_hardware",
+  "model": "MLP32_akida_hw",
+  "channels": 4,
+  "seed": 0,
+  "variant": "cuantiles",
+  "input": "uint8 con valores 0..15",
+  "source_model": "results/05d_akida_sim/4ch_cuantiles_seed0/model.fbz",
+  "backend": "placa BrainChip AKD1000 (PCIe) en Raspberry Pi 5",
+  "mapeo": "model.map(device, hw_only=True), MapMode por defecto",
+  "medida": "results/05e_akida_hardware/20261202_002842",
+  "fecha": "2026-12-02T00:28:42.661856+01:00",
+  "placa_version": "BC.00.000.002",
+  "secuencias": 1,
+  "programa_bytes": 2376,
+  "versions": {
+    "akida": "2.19.1",
+    "numpy": "1.26.4",
+    "python": "3.11.2",
+    "platform": "Linux-6.6.62+rpt-rpi-2712-aarch64-with-glibc2.36"
+  }
+}

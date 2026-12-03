@@ -7,7 +7,7 @@ Qué se mide:
 1. **Precisión en placa** de los 10 modelos (4 y 62 canales × semillas 0-4) y comparación con el simulador.
 2. **Barrido** de 9 modos (3 ClockMode × 3 MapMode) × 5 repeticiones, solo con la semilla 0 (un modelo de 4 canales y otro de 62).
 
-Duración aproximada: 1-2 min la prueba rápida y unos 30-45 min la medida completa.
+Duración: menos de 1 min la prueba rápida y unos 55 min la medida completa (54 min en la medida del 2 de diciembre de 2026).
 
 ## 0. Antes de ir al laboratorio (en el PC)
 
@@ -92,7 +92,7 @@ cd ~/paquete_placa
 sudo -E $PY 05e_akida_hardware.py 2>&1 | tee resultados_log_$(date +%Y%m%d_%H%M%S).txt
 ```
 
-Tarda unos 30-45 min. No uses la Raspberry mientras tanto. Si se corta, vuelve a lanzar el mismo comando: crea otra carpeta con fecha nueva y no borra nada.
+Tarda unos 55 min. No uses la Raspberry mientras tanto. Si se corta, vuelve a lanzar el mismo comando: crea otra carpeta con fecha nueva y no borra nada.
 
 ## 7. Revisar
 

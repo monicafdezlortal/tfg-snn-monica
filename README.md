@@ -16,7 +16,7 @@ Trabajo Fin de Grado de Mónica Fernández. Dataset: SEED (features `de_LDS`, ve
 | 03 | SNN cross-subject con el mismo split | Hecho (4 canales) · 62 canales pendiente (a decidir) |
 | 04 | Búsqueda de hiperparámetros (ANN, SNN) y de features de entrada (ANN) | Hecho |
 | 05a-05d | ANN para Akida: Keras float → entrada de 4 bits → QuantizeML + QAT → Akida v1 (`.fbz`) en el simulador | Hecho (5 semillas, 4 y 62 canales) |
-| 05e | Accuracy en la placa AKD1000 (10 modelos) frente al simulador; latencia, potencia y energía en 9 modos de reloj y mapeo (semilla 0) | Paquete para el USB y script preparados y probados en seco; pendiente de ejecutar en el laboratorio |
+| 05e | Accuracy en la placa AKD1000 (10 modelos) frente al simulador; latencia, potencia y energía en 9 modos de reloj y mapeo (semilla 0) | Hecho (5 semillas, 4 y 62 canales; medido el 2 de diciembre de 2026) |
 
 ## 2. Estructura del repositorio
 
@@ -121,7 +121,7 @@ Cada `.mat` tiene, para cada trial t = 1..15, la clave `de_LDS<t>` con forma `(6
 | 05b | `... scripts/05b_akida_int_input.py --channels 4 --seed 0 --input-quant uniforme3` (y `cuantiles`); después `scripts/05b_select_input_quant.py` | 4.5 |
 | 05c | `... scripts/05c_akida_qat.py --channels 4 --seed 0` (usa la entrada elegida en 05b) | 4.5 |
 | 05d | `... scripts/05d_akida_sim.py --channels 4 --seed 0` | 4.5 |
-| 05e | En el PC: `.venv-akida\Scripts\python scripts/05e_preparar_paquete.py` (crea `paquete_placa/`). En la Raspberry Pi, desde `paquete_placa/`: `sudo -E $PY 05e_akida_hardware.py` (ver [akida/CHECKLIST.md](akida/CHECKLIST.md)) | 4.6 Medidas en AKD1000 |
+| 05e | En el PC: `.venv-akida\Scripts\python scripts/05e_preparar_paquete.py` (crea `paquete_placa/`). En la Raspberry Pi, desde `paquete_placa/`: `sudo -E $PY 05e_akida_hardware.py` (ver [akida/CHECKLIST.md](akida/CHECKLIST.md)). De vuelta en el PC: `.venv-akida\Scripts\python scripts/05e_importar_resultados.py` | 4.6 Medidas en AKD1000 |
 | Tabla | `python scripts/aggregate_seeds.py` | Tablas de resultados de 4.1-4.5 |
 
 Para varias semillas y los dos conjuntos de canales (01, 02 y 03):
@@ -209,18 +209,21 @@ Mismo split cross-subject que 02 (test sujetos 1-3). Cada etapa parte de la ante
 | 05b (variante) | | 4 | ±3σ uniforme | 0.6123 ± 0.0186 | 0.6029 ± 0.0176 | |
 | 05c | QuantizeML 4 bits + QAT | 4 | cuantiles | 0.6041 ± 0.0134 | 0.5973 ± 0.0141 | 89.8 % con 05b |
 | 05d | Akida v1 (`.fbz`) en el simulador | 4 | cuantiles | **0.6037 ± 0.0135** | 0.5967 ± 0.0144 | 99.1 % con 05c |
+| 05e | El mismo `.fbz` en la placa AKD1000 | 4 | cuantiles | **0.6037 ± 0.0135** | 0.5967 ± 0.0144 | 100 % con 05d (logits idénticos) |
 | 02 (referencia) | PyTorch, `EmotionANN` 128 → 64, con BN y bias | 62 | float | 0.6508 ± 0.0081 | 0.6514 ± 0.0077 | |
 | 05a | Keras, Dense(32) sin bias, sin BN | 62 | float (z-score) | 0.6900 ± 0.0149 | 0.6899 ± 0.0149 | |
 | 05b | Entrada cuantizada a 0..15 | 62 | ±3σ uniforme (elegida por val) | 0.6820 ± 0.0215 | 0.6807 ± 0.0222 | |
 | 05b (variante) | | 62 | cuantiles | 0.6758 ± 0.0087 | 0.6751 ± 0.0090 | |
 | 05c | QuantizeML 4 bits + QAT | 62 | ±3σ uniforme | 0.6736 ± 0.0220 | 0.6724 ± 0.0224 | 92.6 % con 05b |
 | 05d | Akida v1 (`.fbz`) en el simulador | 62 | ±3σ uniforme | **0.6736 ± 0.0220** | 0.6724 ± 0.0224 | 99.7 % con 05c |
+| 05e | El mismo `.fbz` en la placa AKD1000 | 62 | ±3σ uniforme | **0.6736 ± 0.0220** | 0.6724 ± 0.0224 | 100 % con 05d (logits idénticos) |
 
 - **De la red float al simulador de Akida se pierden 1.9 puntos con 4 canales (0.623 → 0.604) y 1.6 con 62 (0.690 → 0.674).**
   - Con 4 canales, casi todo (1.5 puntos) se pierde al cuantizar la entrada a 4 bits (05b).
   - Con 62, la pérdida se reparte entre la entrada (0.8) y la QAT de pesos y activaciones (0.8).
   - La conversión a Akida no cuesta prácticamente nada.
 - **El simulador coincide con el modelo QAT en el 99.1 % (4 canales) y el 99.7 % (62) de las predicciones.** Álvaro obtuvo un 94.6 % con su modelo 8-957-180.
+- **La placa da exactamente lo mismo que el simulador.** En los 10 modelos coinciden el 100 % de las predicciones y de los logits (diferencia máxima 0), así que la accuracy en el AKD1000 es la de 05d: 0.6037 ± 0.0135 con 4 canales y 0.6736 ± 0.0220 con 62. Los dos modelos se mapean enteros en el chip (`hw_only=True`, una sola secuencia).
 - **Recorte de la entrada a ±3σ.** Afecta al 0.26/0.63/0.73 % de los valores (train/val/test) con 4 canales y al 0.38/0.55/0.64 % con 62. Con ±3σ, los niveles extremos casi no se usan (unos 3.4 bits efectivos de 4). La variante por cuantiles usa los 16 niveles por igual. La validación elige cuantiles con 4 canales y ±3σ con 62. En test las dos variantes quedan a menos de 1 punto: con 4 canales la no elegida (±3σ) sale 0.4 puntos mejor, y con 62 la elegida es también la mejor.
 - **El modelo Akida es `InputData → FullyConnected → FullyConnected`** (el dropout desaparece al convertir). El `.fbz` ocupa 2.6 KB con 4 canales y 13.4 KB con 62, y cabe entero en un AKD1000 virtual.
 - **Ninguna etapa pierde más de 5 puntos respecto a la anterior**, así que no ha hecho falta el plan B (añadir una entrada constante como bias, opción `--const-input` de 05b).
@@ -236,13 +239,14 @@ Media de test de 5 semillas; en 05b-05d, con la entrada elegida por validación 
 | 05b entrada 0..15 | 0.6079 | 0.6820 | +7.4 | +8.2 |
 | 05c QAT 4 bits | 0.6041 | 0.6736 | +7.0 | +7.5 |
 | 05d simulador Akida | 0.6037 | 0.6736 | +7.0 | +7.6 |
+| 05e placa AKD1000 | 0.6037 | 0.6736 | +7.0 | +7.6 |
 
 | Tamaño del modelo (igual en las 5 semillas) | 4 canales | 62 canales |
 |---|---|---|
 | Features de entrada | 20 | 310 |
 | Pesos (4 bits) | 736 | 10 016 |
 | `.fbz` | 2 612 B (2.6 KB) | 13 439 B (13.4 KB) |
-| Programa al mapear en el AKD1000 virtual | 2 376 B | 9 288 B |
+| Programa al mapear en el AKD1000 (virtual y placa, igual en los 3 MapMode) | 2 376 B | 9 288 B |
 
 - **La diferencia sube de 2.7 puntos en 02 a ~7 en 05 por la red, no por Akida.**
   - La red de 05 es la mejor de 04a con 62 canales. Con 62 canales mejora a 02 en 3.9 puntos; con 4 canales queda igual (−0.1).
@@ -252,6 +256,33 @@ Media de test de 5 semillas; en 05b-05d, con la entrada elegida por validación 
   - Red de la prueba: trial 33, 32 → 16, dropout 0.138, lr 1.14e-4.
   - 05a con 4 canales y esa red da 0.6182 ± 0.0066 (val 0.728), frente a 0.6228 ± 0.0103 (val 0.736) con la red de 32. Es 0.5 puntos peor y no reduce la diferencia con 62 canales.
   - Por eso 05b-05d siguen con la red de 32. Para repetirla: `05a_akida_float.py --config 04a_4ch`; los resultados están en `results/05a_akida_float_cfg4ch/`.
+
+**Barrido en la placa AKD1000 (05e, semilla 0)**
+
+Raspberry Pi 5 con la placa AKD1000 por PCIe, akida 2.19.1, governor `performance` durante toda la medida, `throttled=0x0` y temperatura de la Raspberry entre 45.5 y 50.5 °C. Las 30 546 ventanas de test, muestra a muestra. Media de 5 repeticiones (± desviación de la energía). La accuracy es la misma en los 9 modos (0.6089 con 4 canales y 0.6710 con 62, la de la semilla 0) y coincide al 100 % con el simulador. En negrita, la menor energía para cada número de canales. Datos: `results/05e_akida_hardware/20261202_002842/`.
+
+| Reloj | Mapeo | 4 canales: latencia (ms) | 4 canales: potencia (mW) | 4 canales: energía (µJ) | 62 canales: latencia (ms) | 62 canales: potencia (mW) | 62 canales: energía (µJ) |
+|---|---|---|---|---|---|---|---|
+| Performance | AllNps | 0.505 (p95 0.514) | 897 | 453.1 ± 2.1 | 0.553 (p95 0.561) | 895 | 494.5 ± 8.0 |
+| Performance | HwPr | 0.504 (p95 0.508) | 898 | 452.1 ± 0.7 | 0.548 (p95 0.556) | 898 | 492.1 ± 8.3 |
+| Performance | Minimal | 0.505 (p95 0.510) | 898 | 453.6 ± 0.4 | 0.555 (p95 0.560) | 900 | 499.1 ± 1.3 |
+| Economy | AllNps | 0.509 (p95 0.512) | 734 | 374.0 ± 0.8 | 0.584 (p95 0.597) | 736 | **429.8 ± 7.3** |
+| Economy | HwPr | 0.509 (p95 0.513) | 732 | 372.8 ± 0.3 | 0.596 (p95 0.607) | 733 | 437.0 ± 0.9 |
+| Economy | Minimal | 0.510 (p95 0.513) | 731 | **372.6 ± 0.4** | 0.595 (p95 0.600) | 731 | 435.3 ± 0.2 |
+| LowPower | AllNps | 0.809 (p95 0.939) | 653 | 528.1 ± 1.2 | 1.607 (p95 1.750) | 650 | 1045.4 ± 2.4 |
+| LowPower | HwPr | 0.802 (p95 0.942) | 652 | 522.7 ± 3.0 | 1.608 (p95 1.750) | 650 | 1045.4 ± 3.0 |
+| LowPower | Minimal | 0.808 (p95 0.938) | 652 | 527.1 ± 0.5 | 1.608 (p95 1.746) | 651 | 1046.1 ± 1.6 |
+
+- **El modo de reloj es lo que importa; el de mapeo, no.**
+  - Dentro de cada reloj, los 3 MapMode quedan a menos del 2 % en energía, del orden de la variación entre repeticiones. Con modelos tan pequeños el programa es el mismo en los tres (una secuencia de 2 376 o 9 288 B).
+  - El menor consumo sale en Economy con los dos modelos (Minimal con 4 canales, AllNps con 62), pero el MapMode elegido no es una diferencia significativa.
+- **Economy es el mejor compromiso.** Tarda casi lo mismo que Performance (+1 % con 4 canales, +6-9 % con 62) con un 18 % menos de potencia, así que gasta un 18 % menos de energía con 4 canales (373 frente a 453 µJ) y un 13 % menos con 62 (430 frente a 492 µJ).
+- **LowPower es peor en energía.** Baja la potencia otro 11 %, pero la latencia sube a 0.81 ms con 4 canales (×1.6 respecto a Performance) y a 1.61 ms con 62 (×2.9), así que la energía sube: 523-528 µJ con 4 canales y unos 1045 µJ con 62.
+- **4 frente a 62 canales.** En Performance y Economy los 62 canales solo añaden 0.04-0.09 ms (+9-17 %) y un 9-17 % de energía, pese a tener 13.6 veces más pesos. En LowPower la diferencia es el doble de latencia y de energía.
+- **Cómo leer la potencia y la energía.**
+  - La potencia de la API de Akida es casi constante para cada reloj, sea cual sea el modelo o el MapMode: unos 897, 733 y 651 mW. Además, el mínimo y la media coinciden (desviación < 1 mW).
+  - Por eso parece la potencia de la placa a ese reloj, no la que añade cada inferencia.
+  - La energía (potencia × latencia observada desde la Raspberry) es entonces una cota superior: incluye ese consumo base y el tiempo de ida y vuelta por PCIe, que domina la latencia (~0.5 ms incluso con 4 canales).
 
 ## 7. Decisiones metodológicas clave
 
@@ -311,7 +342,7 @@ Media de test de 5 semillas; en 05b-05d, con la entrada elegida por validación 
   - Con la rejilla inicial de C (2⁻¹⁰ a 2¹⁰), el C elegido caía a menudo en el extremo inferior: en 10 de 30 sesiones con 4 canales y en 6 de 30 con 62. Por eso se amplió a 2⁻¹⁶ - 2¹⁰. Ahora solo 5 de 30 sesiones con 4 canales quedan en un extremo (2 en 2⁻¹⁶ y 3 en 2¹⁰) y ninguna con 62.
   - La ampliación no mejora la SVM: baja de 77.71 a 76.67 % con 4 canales y de 79.40 a 79.11 % con 62. La validación cruzada de 3 folds (3 trials por fold) es ruidosa y a veces elige un C muy pequeño que generaliza peor al test. La diferencia con el paper, por tanto, no se debe a la rejilla de C.
 - **La SNN se entrena y evalúa en software** (SpikingJelly, CPU). No se han medido latencia ni energía en hardware.
-- **La ANN de Akida (05) solo se ha ejecutado en el simulador.** Falta medir accuracy, latencia, potencia y energía en el AKD1000 (05e, preparado). La latencia de 05e será la observada desde el host alrededor de `predict`, y la potencia es la que da la API de Akida, no la de todo el sistema.
+- **Latencia y energía de 05e.** La latencia es la observada desde la Raspberry alrededor de `predict` (incluye el PCIe), no la interna del chip. La potencia es la que da la API de Akida (no la de todo el sistema) y casi no depende del modelo, así que la energía calculada es una cota superior que incluye el consumo base de la placa. El barrido solo se ha hecho con la semilla 0; la accuracy en placa, con las 5.
 - **La cuantización de la entrada usa las estadísticas por sujeto** (z-score) del sujeto de test, igual que en 02. En el dispositivo haría falta una calibración previa del usuario.
 - **El entorno de Akida usa numpy 2.1.3 en lugar del 2.4.6 de akd1000-bringup**, por la restricción de tensorflow 2.19.1. La prueba de humo del simulador pasa igualmente.
 

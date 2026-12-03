@@ -1,0 +1,11 @@
+modelo,canales,semilla,entrada,status,n_muestras,map_mode,secuencias,backend,programa_bytes,accuracy_placa,f1_macro_placa,accuracy_simulador,coincidencia_vs_simulador,logits_identicos,max_dif_logits,seconds
+4ch_cuantiles_seed0,4,0,cuantiles,completed,1000,por defecto,1,BackendType.Hardware,2376,0.614,0.6233753822695179,0.614,1.0,1.0,0.0,0.26
+4ch_cuantiles_seed1,4,1,cuantiles,completed,1000,por defecto,1,BackendType.Hardware,2376,0.405,0.33002233687165194,0.405,1.0,1.0,0.0,0.26
+4ch_cuantiles_seed2,4,2,cuantiles,completed,1000,por defecto,1,BackendType.Hardware,2376,0.547,0.44965786901270777,0.547,1.0,1.0,0.0,0.26
+4ch_cuantiles_seed3,4,3,cuantiles,completed,1000,por defecto,1,BackendType.Hardware,2376,0.513,0.44501665365745807,0.513,1.0,1.0,0.0,0.27
+4ch_cuantiles_seed4,4,4,cuantiles,completed,1000,por defecto,1,BackendType.Hardware,2376,0.717,0.7276987951098404,0.717,1.0,1.0,0.0,0.26
+62ch_uniforme3_seed0,62,0,uniforme3,completed,1000,por defecto,1,BackendType.Hardware,9288,0.683,0.5871816150654325,0.683,1.0,1.0,0.0,0.32
+62ch_uniforme3_seed1,62,1,uniforme3,completed,1000,por defecto,1,BackendType.Hardware,9288,0.71,0.6408810986429104,0.71,1.0,1.0,0.0,0.31
+62ch_uniforme3_seed2,62,2,uniforme3,completed,1000,por defecto,1,BackendType.Hardware,9288,0.733,0.6795560245063025,0.733,1.0,1.0,0.0,0.32
+62ch_uniforme3_seed3,62,3,uniforme3,completed,1000,por defecto,1,BackendType.Hardware,9288,0.696,0.6570758488639831,0.696,1.0,1.0,0.0,0.32
+62ch_uniforme3_seed4,62,4,uniforme3,completed,1000,por defecto,1,BackendType.Hardware,9288,0.691,0.6096832437975078,0.691,1.0,1.0,0.0,0.31
