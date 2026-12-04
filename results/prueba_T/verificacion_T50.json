@@ -1,0 +1,45 @@
+{
+  "identico_en_todas": true,
+  "comparado": [
+    "accuracy",
+    "f1_macro",
+    "f1_per_class",
+    "confusion_matrix",
+    "test_loss",
+    "best_val_acc",
+    "best_epoch",
+    "history"
+  ],
+  "semillas": {
+    "seed0": {
+      "identico": true,
+      "claves_distintas": [],
+      "accuracy_03": 0.5979833693445951,
+      "accuracy_prueba": 0.5979833693445951
+    },
+    "seed1": {
+      "identico": true,
+      "claves_distintas": [],
+      "accuracy_03": 0.6030576834937471,
+      "accuracy_prueba": 0.6030576834937471
+    },
+    "seed2": {
+      "identico": true,
+      "claves_distintas": [],
+      "accuracy_03": 0.6029594709618281,
+      "accuracy_prueba": 0.6029594709618281
+    },
+    "seed3": {
+      "identico": true,
+      "claves_distintas": [],
+      "accuracy_03": 0.6098016106855235,
+      "accuracy_prueba": 0.6098016106855235
+    },
+    "seed4": {
+      "identico": true,
+      "claves_distintas": [],
+      "accuracy_03": 0.5991619197276239,
+      "accuracy_prueba": 0.5991619197276239
+    }
+  }
+}

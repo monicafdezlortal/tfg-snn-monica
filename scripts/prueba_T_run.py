@@ -16,6 +16,7 @@ las ejecuciones que ya tienen metrics.json.
 
 Uso (entorno con torch):
   C:\\venvs\\snn_env\\Scripts\\python scripts/prueba_T_run.py
+  C:\\venvs\\snn_env\\Scripts\\python scripts/prueba_T_run.py --T 35    (solo esos T)
 Logs: results/prueba_T/logs/ (runner.log y uno por ejecucion; no van a git)
 """
 
@@ -45,6 +46,8 @@ def parse_args():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--workers", type=int, default=5)
     p.add_argument("--threads", type=int, default=3)
+    p.add_argument("--T", type=int, nargs="+", default=T_REST,
+                   help="valores de T de la fase 2 (por defecto %(default)s)")
     return p.parse_args()
 
 
@@ -116,7 +119,7 @@ def main():
     LOGS.mkdir(parents=True, exist_ok=True)
     keep_awake(True)
     try:
-        log(f"=== prueba_T: T={T_VERIF} (verificacion) y luego {T_REST}; semillas {SEEDS}; "
+        log(f"=== prueba_T: T={T_VERIF} (verificacion) y luego {args.T}; semillas {SEEDS}; "
             f"{args.workers} procesos x {args.threads} hilos ===")
         failed = run_pool([(T_VERIF, s) for s in SEEDS if not done(T_VERIF, s)],
                           args.workers, args.threads)
@@ -132,7 +135,7 @@ def main():
             return 3
         log("T=50 reproduce exactamente el experimento 03. Sigo con el resto de T.")
 
-        failed = run_pool([(T, s) for T in T_REST for s in SEEDS if not done(T, s)],
+        failed = run_pool([(T, s) for T in args.T for s in SEEDS if not done(T, s)],
                           args.workers, args.threads)
         log("resumen: scripts/prueba_T_resumen.py")
         subprocess.run([sys.executable, str(REPO / "scripts" / "prueba_T_resumen.py")], cwd=REPO,
