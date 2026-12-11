@@ -6,7 +6,7 @@ semillas, de noche y sin vigilancia.
      (accuracy, F1, matriz de confusion, test_loss, mejor epoch e historial).
      Si algo no coincide, para aqui (codigo 3) y lo deja en
      results/prueba_T/verificacion_T50.json.
-  2. El resto de T, de menor a mayor (T=200 al final).
+  2. El resto de T, de menor a mayor.
   3. scripts/prueba_T_resumen.py (tabla y figura).
 
 5 procesos a la vez con 3 hilos de torch cada uno (como el experimento 03).
@@ -35,7 +35,7 @@ OUT = REPO / "results" / "prueba_T"
 LOGS = OUT / "logs"
 REF = REPO / "results" / "03_snn_cross_subject"
 T_VERIF = 50
-T_REST = [1, 2, 5, 10, 25, 100, 200]
+T_REST = [1, 2, 5, 10, 25, 35]
 SEEDS = [0, 1, 2, 3, 4]
 KEYS = ["accuracy", "f1_macro", "f1_per_class", "confusion_matrix", "test_loss",
         "best_val_acc", "best_epoch", "history"]
